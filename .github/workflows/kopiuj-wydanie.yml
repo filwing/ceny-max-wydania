@@ -1,0 +1,17 @@
+name: Kopiuj wydanie
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  kopiuj:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz assety
+        run: |
+          mkdir -p assety && cd assety
+          for f in Ceny-Max.apk; do curl -fsSL -O "https://github.com/filwing/ceny-paliw/releases/download/v1.13/$f"; done
+          ls -la
+      - name: Utworz wydanie
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create v1.13 assety/* --repo filwing/ceny-max-wydania --title v1.13 --notes "Wydanie Ceny Max v1.13"
